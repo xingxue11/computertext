@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<title>🌐 浏览器兼容性测试站</title>
+		<style>
+			/* 基础样式 + 浏览器兼容测试CSS */
+			* {
+				margin: 0;
+				padding: 0;
+				box-sizing: border-box;
+				font-family: system-ui, -apple-system, sans-serif;
+				/* 系统字体兼容测试 */
+			}
+
+			body {
+				min-height: 100vh;
+				/* 渐变背景：测试浏览器CSS渐变支持 */
+				background: linear-gradient(135deg, #4158D0, #C850C0, #FFCC70);
+				background-attachment: fixed;
+				color: white;
+				text-align: center;
+				padding: 20px;
+			}
+
+			/* 标题动画：测试CSS动画兼容 */
+			.title {
+				font-size: 2.5rem;
+				margin: 30px 0;
+				animation: bounce 2s infinite ease-in-out;
+				text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+			}
+
+			@keyframes bounce {
+
+				0%,
+				100% {
+					transform: translateY(0);
+				}
+
+				50% {
+					transform: translateY(-10px);
+				}
+			}
+
+			/* 弹性布局容器：测试Flexbox兼容 */
+			.test-container {
+				max-width: 1000px;
+				margin: 0 auto;
+				display: flex;
+				flex-wrap: wrap;
+				gap: 20px;
+				justify-content: center;
+			}
+
+			/* 测试卡片：测试圆角、阴影、过渡效果 */
+			.test-card {
+				width: 300px;
+				padding: 25px;
+				background: rgba(255, 255, 255, 0.1);
+				backdrop-filter: blur(10px);
+				/* 测试毛玻璃效果兼容 */
+				border-radius: 20px;
+				border: 2px solid rgba(255, 255, 255, 0.2);
+				transition: all 0.3s ease;
+				cursor: pointer;
+			}
+
+			.test-card:hover {
+				transform: scale(1.05);
+				background: rgba(255, 255, 255, 0.2);
+				box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+			}
+
+			/* 按钮：测试表单元素样式 */
+			.test-btn {
+				padding: 12px 24px;
+				margin: 15px 0;
+				border: none;
+				border-radius: 50px;
+				background: linear-gradient(45deg, #ff6b6b, #feca57);
+				color: white;
+				font-size: 1rem;
+				cursor: pointer;
+				transition: 0.3s;
+			}
+
+			.test-btn:active {
+				transform: scale(0.95);
+			}
+
+			/* Canvas/SVG 容器 */
+			.render-box {
+				width: 100%;
+				height: 120px;
+				margin: 15px 0;
+				border-radius: 10px;
+				background: rgba(0, 0, 0, 0.1);
+				overflow: hidden;
+			}
+
+			/* 信息文本 */
+			.info {
+				margin: 10px 0;
+				font-size: 0.9rem;
+				opacity: 0.9;
+			}
+
+			/* 浏览器信息展示区 */
+			#browserInfo {
+				margin-top: 40px;
+				padding: 20px;
+				background: rgba(0, 0, 0, 0.2);
+				border-radius: 15px;
+				display: inline-block;
+				text-align: left;
+			}
+		</style>
+	</head>
+	<body>
+		<h1 class="title">🚀 浏览器兼容性测试器</h1>
+		<p class="info">用不同浏览器打开，看看效果差异吧！</p>
+
+		<!-- 测试模块容器 -->
+		<div class="test-container">
+			<!-- CSS兼容测试 -->
+			<div class="test-card">
+				<h3>🎨 CSS特性测试</h3>
+				<p>渐变、动画、毛玻璃、弹性布局</p>
+				<div class="render-box"></div>
+				<p>观察各浏览器渲染效果</p>
+			</div>
+
+			<!-- JS交互测试 -->
+			<div class="test-card">
+				<h3>⚡ JS交互测试</h3>
+				<button class="test-btn" onclick="testJS()">点击我！</button>
+				<p id="jsResult">等待点击...</p>
+			</div>
+
+			<!-- Canvas绘图测试 -->
+			<div class="test-card">
+				<h3>🖌️ Canvas渲染</h3>
+				<canvas class="render-box" id="canvasTest"></canvas>
+				<p>测试Canvas绘图兼容性</p>
+			</div>
+
+			<!-- SVG测试 -->
+			<div class="test-card">
+				<h3>🔷 SVG矢量图</h3>
+				<svg class="render-box" viewBox="0 0 200 100">
+					<circle cx="100" cy="50" r="40" fill="rgba(255,255,255,0.5)" stroke="white" stroke-width="3" />
+					<animate attributeName="r" from="30" to="50" dur="1s" repeatCount="indefinite" />
+				</svg>
+				<p>测试SVG动画兼容</p>
+			</div>
+
+			<!-- 表单测试 -->
+			<div class="test-card">
+				<h3>📝 表单元素测试</h3>
+				<input type="range" min="0" max="100" value="50" style="width:100%; margin:15px 0">
+				<input type="color" style="width:100%; height:40px; border-radius:10px; border:none">
+				<p>测试表单控件样式</p>
+			</div>
+		</div>
+
+		<!-- 浏览器信息展示 -->
+		<div id="browserInfo">
+			<h3>🔍 当前浏览器信息</h3>
+			<p id="infoText">加载中...</p>
+		</div>
+
+		<script>
+			// 1. JS交互测试函数
+			function testJS() {
+				const result = document.getElementById('jsResult');
+				result.textContent = `✅ JS执行成功！时间：${new Date().toLocaleTimeString()}`;
+				result.style.color = '#feca57';
+
+				// 测试定时器
+				setTimeout(() => {
+					result.textContent = "⏱️ 定时器也正常工作啦！";
+				}, 1000);
+			}
+
+			// 2. Canvas绘图测试
+			window.onload = function() {
+				const canvas = document.getElementById('canvasTest');
+				const ctx = canvas.getContext('2d');
+				// 绘制渐变圆形
+				const gradient = ctx.createRadialGradient(100, 60, 0, 100, 60, 50);
+				gradient.addColorStop(0, '#ff6b6b');
+				gradient.addColorStop(1, '#feca57');
+				ctx.fillStyle = gradient;
+				ctx.arc(100, 60, 50, 0, Math.PI * 2);
+				ctx.fill();
+
+				// 3. 获取浏览器信息（核心测试点）
+				getBrowserInfo();
+			}
+
+			// 4. 获取浏览器版本、内核信息
+			function getBrowserInfo() {
+				const ua = navigator.userAgent;
+				let browser = "未知浏览器";
+				let system = "未知系统";
+
+				// 判断浏览器
+				if (ua.includes('Chrome')) browser = "Google Chrome";
+				else if (ua.includes('Firefox')) browser = "Mozilla Firefox";
+				else if (ua.includes('Edge')) browser = "Microsoft Edge";
+				else if (ua.includes('Safari')) browser = "Apple Safari";
+				else if (ua.includes('Opera')) browser = "Opera";
+
+				// 判断系统
+				if (ua.includes('Windows')) system = "Windows";
+				else if (ua.includes('Mac')) system = "macOS";
+				else if (ua.includes('Android')) system = "Android";
+				else if (ua.includes('iOS')) system = "iOS";
+				else if (ua.includes('Linux')) system = "Linux";
+
+				document.getElementById('infoText').innerHTML = `
+                浏览器：${browser}<br>
+                操作系统：${system}<br>
+                窗口宽度：${window.innerWidth}px<br>
+                屏幕宽度：${screen.width}px
+            `;
+			}
+		</script>
+	</body>
+</html>
